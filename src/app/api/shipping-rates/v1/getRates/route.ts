@@ -25,5 +25,13 @@ wixAppClient.shippingRates.provideHandlers({
 
 export async function POST(request: Request) {
   console.info('Shipping rates::POST - called');
-  return wixAppClient.servicePlugins.processRequest(request);
+
+  const body = await request.text();
+
+  const result = await wixAppClient.servicePlugins.process({
+    url: request.url,
+    body,
+  });
+
+  return Response.json(result);
 }
