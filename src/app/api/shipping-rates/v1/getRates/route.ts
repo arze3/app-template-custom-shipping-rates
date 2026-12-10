@@ -6,6 +6,7 @@ wixAppClient.shippingRates.provideHandlers({
   async getShippingRates({ request, metadata }) {
     const appData = await getShippingAppData({ instanceId: metadata.instanceId! });
     const currency = metadata.currency;
+
     return {
       shippingRates: appData.shippingMethods.map(({ code, title, logistics, costs, unitOfMeasure }) => ({
         code,
@@ -22,7 +23,5 @@ wixAppClient.shippingRates.provideHandlers({
 
 export async function POST(request: Request) {
   console.info('Shipping rates::POST - called');
-  const body = await request.text();
-  const result = await wixAppClient.servicePlugins.process({ url: request.url, body });
-  return Response.json(result);
+  return wixAppClient.servicePlugins.processRequest(request);
 }
